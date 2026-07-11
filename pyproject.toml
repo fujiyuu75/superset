@@ -424,6 +424,11 @@ section-order = [
 [tool.ruff.lint.flake8-tidy-imports]
 banned-api = { json = { msg = "Use superset.utils.json instead" }, simplejson = { msg = "Use superset.utils.json instead" } }
 
+[tool.ruff.lint.flake8-bandit]
+# nh3.clean sanitizes HTML, so wrapping its output in markupsafe.Markup is safe
+# and should not trigger S704 (unsafe-markup-use).
+allowed-markup-calls = ["nh3.clean"]
+
 [tool.ruff.format]
 # Like Black, use double quotes for strings.
 quote-style = "double"
