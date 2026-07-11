@@ -1,0 +1,33 @@
+name: Devin Remediation Check
+
+# PR に対して、修正が本当に成功しているかを検証する CI。
+# レビュー修正ループの「検証」の役割を担う。
+# 検証が失敗すると、オーケストレーターがそれを検知して Devin に再指示する。
+
+on:
+  pull_request:
+    branches: [master, main]
+  # オーケストレーターから手動でも起動できるようにする
+  workflow_dispatch:
+
+jobs:
+  s704-check:
+    name: Devin S704 Check (unsafe Markup / XSS)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout PR
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install ruff
+        run: pip install "ruff==0.10.0"
+
+      - name: Run S704 check
+        run: |
+          echo "Running: ruff check --select S704 superset/"
+          ruff check --select S704 superset/
+          echo "S704 check passed: 0 violations"
