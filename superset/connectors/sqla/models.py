@@ -1471,8 +1471,9 @@ class SqlaTable(
     def link(self) -> Markup:
         name = escape(self.name)
         url = escape(self.explore_url)
-        anchor = f'<a target="_blank" href="{url}">{name}</a>'
-        return Markup(anchor)  # noqa: S704
+        return Markup('<a target="_blank" href="{url}">{name}</a>').format(
+            url=url, name=name
+        )
 
     def get_catalog_perm(self) -> str | None:
         """Returns catalog permission if present, database one otherwise."""
